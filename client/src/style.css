@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-climate-light font-sans text-gray-800;
+}
+
+h1, h2, h3 {
+  @apply text-climate-green;
+}
