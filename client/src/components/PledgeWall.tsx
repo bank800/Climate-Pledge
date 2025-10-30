@@ -12,7 +12,8 @@ const PledgeWall: React.FC = () => {
 
   const fetchPledges = async () => {
     try {
-      const res = await fetch("/api/pledges");
+      const API_URL = import.meta.env.VITE_API_URL;
+      const res = await fetch(`${API_URL}/getPledges`);
       const data = await res.json();
       setPledges(data);
     } catch (err) {

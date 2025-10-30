@@ -28,8 +28,11 @@ const PledgeForm: React.FC<{ onSubmitSuccess: () => void }> = ({ onSubmitSuccess
       alert("Please enter your name and select at least one commitment!");
       return;
     }
+    
+    const API_URL = import.meta.env.VITE_API_URL;
 
-    await fetch("/api/pledge", {
+    await fetch(`${API_URL}/addPledge`, {
+
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, action: commitments.join(", ") }),
